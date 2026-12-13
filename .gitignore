@@ -1,0 +1,6 @@
+# Archivos locales con secretos (NO subir a ningun repositorio)
+src/main/webapp/WEB-INF/config/db.properties
+src/main/webapp/WEB-INF/config/admin-inicial.properties
+sql/02_crear_usuario_app_LOCAL.sql
+# Compilados
+build/

@@ -1,0 +1,22 @@
+<footer class="pie mt-5">
+    <div class="container py-4">
+        <div class="row gy-3">
+            <div class="col-md-6">
+                <strong>Dental Nova – Centro Odontológico</strong><br>
+                <em>“Sonrisas saludables, confianza en cada atención.”</em>
+            </div>
+            <div class="col-md-6 text-md-end small">
+                Av. Javier Prado Este 2450, San Borja, Lima, Perú · Tel. 987 321 654<br>
+                <c:if test="${empty usuario}">
+                    <a href="${ctx}/acceso-doctor" class="enlace-doctor">Acceso del doctor</a>
+                </c:if>
+            </div>
+        </div>
+        <p class="small mt-3 mb-0 opacity-75">Proyecto académico – Lenguaje de Programación II.</p>
+    </div>
+</footer>
+<script src="${ctx}/vendor/jquery/jquery-3.7.1.min.js"></script>
+<script src="${ctx}/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="${ctx}/js/validaciones.js"></script>
+</body>
+</html>

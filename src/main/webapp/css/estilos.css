@@ -1,0 +1,74 @@
+/* Dental Nova - estilos propios (se cargan después de Bootstrap) */
+:root {
+    --color-principal: #0a7ea4;
+    --color-oscuro: #17306b;
+    --color-claro: #edf6fb;
+    --color-acento: #27b4d6;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: #23313d;
+    background: #fafcfd;
+    margin: 0;
+}
+
+a { color: var(--color-principal); }
+
+.barra-principal { background: var(--color-oscuro); }
+
+.btn-primary { background: var(--color-principal); border-color: var(--color-principal); }
+.btn-primary:hover, .btn-primary:focus { background: #08698a; border-color: #08698a; }
+.btn-outline-primary { color: var(--color-principal); border-color: var(--color-principal); }
+.btn-outline-primary:hover { background: var(--color-principal); border-color: var(--color-principal); color: #fff; }
+.btn-reservar { background: var(--color-acento); color: #0f1f3d; border: none; font-weight: 600; }
+.btn-reservar:hover { background: #1c9dbd; color: #0f1f3d; }
+
+/* Portada: el banner ya incluye el logo, por eso se muestra completo */
+.portada { background: var(--color-oscuro); }
+.portada-imagen { display: block; width: 100%; height: auto; }
+.portada-texto {
+    color: #fff; padding: 1.5rem 0;
+    background: linear-gradient(90deg, var(--color-oscuro), var(--color-principal));
+}
+.eslogan { font-style: italic; }
+.eslogan-secundario { color: var(--color-principal); font-style: italic; font-weight: 500; }
+
+/* Secciones */
+.seccion { padding-top: 3rem; padding-bottom: 3rem; }
+.fondo-claro { background: var(--color-claro); }
+.titulo-seccion { color: var(--color-oscuro); font-weight: 700; }
+.nota-precios { font-size: .9rem; }
+
+.foto-dentista { width: 100%; max-height: 460px; object-fit: cover; }
+.galeria-foto { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.foto-faltante {
+    display: flex; align-items: center; justify-content: center; min-height: 200px;
+    background: #dfe9ec; color: #5b6b75; border-radius: .75rem; font-size: .9rem;
+}
+
+.tarjeta-servicio { border: none; box-shadow: 0 2px 10px rgba(0, 0, 0, .07); }
+.tarjeta-servicio .card-img-top { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+.precio { color: var(--color-oscuro); font-weight: 700; font-size: 1.15rem; }
+
+.tarjeta-doctor { border-top: 4px solid var(--color-oscuro); }
+.tarjeta-panel { color: var(--color-oscuro); border-left: 4px solid var(--color-principal); }
+.tarjeta-panel:hover { background: var(--color-claro); }
+.tarjeta-total { background: var(--color-claro); }
+
+/* Colores de estado de reservas */
+.estado-PENDIENTE { background: #ffc107; color: #23313d; }
+.estado-CONFIRMADA { background: #198754; color: #fff; }
+.estado-CANCELADA { background: #6c757d; color: #fff; }
+
+.pie { background: var(--color-oscuro); color: #fff; }
+.pie a { color: #cde7ea; }
+.enlace-doctor { font-size: .85rem; }
+
+/* Estilo mínimo si Bootstrap no carga */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 15px; }
+img { max-width: 100%; }
+
+@media print {
+    .barra-principal, .pie, form, .btn { display: none !important; }
+}
