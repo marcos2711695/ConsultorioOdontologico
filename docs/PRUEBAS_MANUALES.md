@@ -73,7 +73,7 @@ Luis Prueba Rojas Díaz (922222222 / clave5678), Hacker Prueba (933333333 / clav
 3. Resultado: a B le aparece “El horario 10:00 del … ya está reservado. Por favor elija otro.” y no se guarda nada.
 
 ### Como doctor
-1. Pie de página → **Acceso del doctor** → `doctor.nova` / `NovaDental#2026!`.
+1. Pie de página → **Acceso del doctor** → `doctor.nova` / `doctor123`.
 2. **Reservas:** filtrar, confirmar, cancelar, modificar fecha y hora.
 3. **Servicios:** crear uno de prueba, desactivarlo (desaparece del inicio) y eliminarlo.
 4. **Pacientes:** buscar, modificar el nombre, desactivar (el paciente ya no puede entrar) y volver a activar.

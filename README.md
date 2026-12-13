@@ -72,7 +72,7 @@ En `src/main/webapp/WEB-INF/config/`:
 
 1. Copie `db.properties.example` como **`db.properties`** y escriba en `db.password` la contraseña del paso anterior.
 2. Copie `admin-inicial.properties.example` como **`admin-inicial.properties`** y escriba la contraseña inicial del doctor
-   (para la demostración: `NovaDental#2026!`).
+   (para la demostración: `doctor123`).
 
 Ambos archivos están en `.gitignore`.
 
@@ -103,7 +103,7 @@ Ambos archivos están en `.gitignore`.
 
 | Rol | Dónde ingresa | Usuario | Contraseña |
 |---|---|---|---|
-| ADMIN (doctor) | Enlace **“Acceso del doctor”** en el pie de página (`/acceso-doctor`) | `doctor.nova` | `NovaDental#2026!` |
+| ADMIN (doctor) | Enlace **“Acceso del doctor”** en el pie de página (`/acceso-doctor`) | `doctor.nova` | `doctor123` |
 | PACIENTE | **Iniciar sesión** (`/login`) | su número de celular | la que registró |
 
 ⚠️ Son **credenciales académicas de ejemplo** para la demostración local. Deben cambiarse antes de cualquier uso real
