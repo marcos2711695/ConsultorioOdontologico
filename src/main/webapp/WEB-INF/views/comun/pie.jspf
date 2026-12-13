@@ -12,7 +12,6 @@
                 </c:if>
             </div>
         </div>
-        <p class="small mt-3 mb-0 opacity-75">Proyecto académico – Lenguaje de Programación II.</p>
     </div>
 </footer>
 <script src="${ctx}/vendor/jquery/jquery-3.7.1.min.js"></script>
