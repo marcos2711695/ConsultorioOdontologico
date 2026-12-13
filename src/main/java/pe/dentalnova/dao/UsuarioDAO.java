@@ -11,15 +11,12 @@ import java.util.List;
 import pe.dentalnova.modelo.Usuario;
 import pe.dentalnova.util.ConexionDB;
 
-/** Acceso a datos de la tabla usuarios (patrón DAO). */
 public class UsuarioDAO {
 
     private static final String COLUMNAS =
             "u.id, u.nombre, u.telefono, u.nombre_usuario, u.password_hash, u.rol, u.estado, u.fecha_registro";
 
-    /** Inserta un usuario y devuelve el id generado. */
     public int insertar(Usuario u) throws SQLException {
-        // Validación en Java: PACIENTE requiere teléfono; ADMIN requiere nombre de usuario
         if (Usuario.ROL_PACIENTE.equals(u.getRol()) && (u.getTelefono() == null || u.getTelefono().isEmpty())) {
             throw new IllegalArgumentException("Un PACIENTE debe tener teléfono");
         }
@@ -43,12 +40,10 @@ public class UsuarioDAO {
         }
     }
 
-    /** Login del paciente: busca por celular (solo rol PACIENTE). */
     public Usuario buscarPacientePorTelefono(String telefono) throws SQLException {
         return buscarUno("SELECT " + COLUMNAS + " FROM usuarios u WHERE u.telefono = ? AND u.rol = 'PACIENTE'", telefono);
     }
 
-    /** Login del doctor: busca por nombre de usuario (solo rol ADMIN). */
     public Usuario buscarPorNombreUsuario(String nombreUsuario) throws SQLException {
         return buscarUno("SELECT " + COLUMNAS + " FROM usuarios u WHERE u.nombre_usuario = ? AND u.rol = 'ADMIN'", nombreUsuario);
     }
@@ -65,7 +60,6 @@ public class UsuarioDAO {
         }
     }
 
-    /** Indica si el celular ya está registrado por otro usuario distinto de idExcluido. */
     public boolean existeTelefono(String telefono, int idExcluido) throws SQLException {
         String sql = "SELECT COUNT(*) FROM usuarios WHERE telefono = ? AND id <> ?";
         try (Connection cn = ConexionDB.getConexion();
@@ -78,7 +72,6 @@ public class UsuarioDAO {
         }
     }
 
-    /** Lista de pacientes con su cantidad de reservas; filtro opcional por nombre o celular. */
     public List<Usuario> listarPacientes(String texto) throws SQLException {
         String sql = "SELECT " + COLUMNAS + ", COUNT(r.id) AS total_reservas FROM usuarios u "
                    + "LEFT JOIN reservas r ON r.usuario_id = u.id "
@@ -102,7 +95,6 @@ public class UsuarioDAO {
         return lista;
     }
 
-    /** El administrador modifica nombre y celular de un paciente (nunca su rol). */
     public boolean actualizarPaciente(int id, String nombre, String telefono) throws SQLException {
         String sql = "UPDATE usuarios SET nombre = ?, telefono = ? WHERE id = ? AND rol = 'PACIENTE'";
         try (Connection cn = ConexionDB.getConexion();
@@ -114,7 +106,6 @@ public class UsuarioDAO {
         }
     }
 
-    /** Activar / desactivar (eliminación lógica) la cuenta de un paciente. */
     public boolean cambiarEstadoPaciente(int id, String estado) throws SQLException {
         String sql = "UPDATE usuarios SET estado = ? WHERE id = ? AND rol = 'PACIENTE'";
         try (Connection cn = ConexionDB.getConexion();
@@ -124,8 +115,6 @@ public class UsuarioDAO {
             return ps.executeUpdate() == 1;
         }
     }
-
-    // ----------------------------------------------------------------- privados
 
     private Usuario buscarUno(String sql, Object parametro) throws SQLException {
         try (Connection cn = ConexionDB.getConexion();

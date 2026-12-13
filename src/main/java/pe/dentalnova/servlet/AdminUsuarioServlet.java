@@ -13,12 +13,6 @@ import pe.dentalnova.modelo.Usuario;
 import pe.dentalnova.util.Validador;
 import pe.dentalnova.util.Web;
 
-/**
- * Mantenimiento de usuarios (pacientes).
- * GET  accion = listar | ver
- * POST accion = guardar | activar | desactivar
- * No permite cambiar el rol ni borrar físicamente (se desactiva la cuenta).
- */
 @WebServlet("/admin/usuarios")
 public class AdminUsuarioServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -83,7 +77,6 @@ public class AdminUsuarioServlet extends HttpServlet {
         }
     }
 
-    /** Muestra datos del paciente y su historial de reservas. */
     private boolean mostrarDetalle(HttpServletRequest req, HttpServletResponse res, Integer id)
             throws SQLException, ServletException, IOException {
         Usuario u = id == null ? null : usuarioDAO.buscarPorId(id);

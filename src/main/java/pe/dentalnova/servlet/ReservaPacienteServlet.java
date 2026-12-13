@@ -17,7 +17,6 @@ import pe.dentalnova.util.NegocioException;
 import pe.dentalnova.util.Validador;
 import pe.dentalnova.util.Web;
 
-/** Formulario de reserva del paciente y registro (caso transaccional). */
 @WebServlet("/paciente/reservar")
 public class ReservaPacienteServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -57,7 +56,7 @@ public class ReservaPacienteServlet extends HttpServlet {
             }
 
             Reserva reserva = new Reserva();
-            reserva.setUsuarioId(paciente.getId()); // el paciente sale de la sesión, no del formulario
+            reserva.setUsuarioId(paciente.getId()); // id desde la sesion
             reserva.setServicioId(servicioId);
             reserva.setFecha(fecha);
             reserva.setHora(hora);

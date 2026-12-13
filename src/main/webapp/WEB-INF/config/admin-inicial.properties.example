@@ -1,7 +1,4 @@
-# Archivo TEMPORAL para crear la cuenta del doctor la primera vez que inicia la aplicación.
-# 1. Cópielo como admin-inicial.properties y escriba la contraseña inicial.
-# 2. Inicie Tomcat: la cuenta se crea guardando solo el hash PBKDF2.
-# 3. Luego puede borrar admin-inicial.properties; el acceso sigue funcionando.
+# copiar como admin-inicial.properties, solo se usa la primera vez
 admin.usuario=doctor.nova
 admin.nombre=Dr. Sebastián Alejandro Ramírez Castillo
 admin.password=ESCRIBA_AQUI_LA_CONTRASENA_INICIAL

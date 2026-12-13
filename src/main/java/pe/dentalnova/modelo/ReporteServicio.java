@@ -1,11 +1,10 @@
 package pe.dentalnova.modelo;
 
-/** Fila del reporte "Servicios más solicitados". */
 public class ReporteServicio {
 
     private String nombreServicio;
-    private int totalSolicitudes; // reservas PENDIENTE + CONFIRMADA
-    private int totalCanceladas;  // se muestran aparte, no cuentan en el ranking
+    private int totalSolicitudes;
+    private int totalCanceladas;
 
     public ReporteServicio(String nombreServicio, int totalSolicitudes, int totalCanceladas) {
         this.nombreServicio = nombreServicio;

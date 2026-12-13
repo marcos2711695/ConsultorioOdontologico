@@ -18,11 +18,6 @@ import pe.dentalnova.util.NegocioException;
 import pe.dentalnova.util.Validador;
 import pe.dentalnova.util.Web;
 
-/**
- * Mantenimiento y consulta de reservas del administrador.
- * GET  accion = listar (filtro fecha/estado) | editar
- * POST accion = guardar | confirmar | cancelar
- */
 @WebServlet("/admin/reservas")
 public class AdminReservaServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -88,7 +83,6 @@ public class AdminReservaServlet extends HttpServlet {
         Web.redirigir(req, res, "/admin/reservas");
     }
 
-    /** Devuelve false si hubo un error de validación (ya se mostró el formulario). */
     private boolean guardar(HttpServletRequest req, HttpServletResponse res, int id)
             throws SQLException, NegocioException, ServletException, IOException {
         Reserva actual = reservaDAO.buscarPorId(id);

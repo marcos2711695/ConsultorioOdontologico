@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-/** Reserva (solicitud de cita) de un paciente para un servicio. */
 public class Reserva {
 
     public static final String PENDIENTE = "PENDIENTE";
@@ -19,7 +18,6 @@ public class Reserva {
     private String estado;
     private String observacion;
     private LocalDateTime fechaCreacion;
-    // Datos de las tablas relacionadas (JOIN) para mostrar en pantalla
     private String nombrePaciente;
     private String telefonoPaciente;
     private String nombreServicio;
@@ -47,12 +45,10 @@ public class Reserva {
     public String getNombreServicio() { return nombreServicio; }
     public void setNombreServicio(String nombreServicio) { this.nombreServicio = nombreServicio; }
 
-    // Textos con formato para las JSP
     public String getFechaTexto() { return fecha == null ? "" : fecha.format(Formatos.FECHA); }
     public String getHoraTexto() { return hora == null ? "" : hora.format(Formatos.HORA); }
     public String getFechaCreacionTexto() {
         return fechaCreacion == null ? "" : fechaCreacion.format(Formatos.FECHA_HORA);
     }
-    /** Fecha en formato ISO (yyyy-MM-dd) para precargar un input type="date". */
     public String getFechaIso() { return fecha == null ? "" : fecha.toString(); }
 }

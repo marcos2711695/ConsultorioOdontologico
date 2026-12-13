@@ -11,7 +11,6 @@ import pe.dentalnova.dao.ReservaDAO;
 import pe.dentalnova.modelo.Usuario;
 import pe.dentalnova.util.Web;
 
-/** Consulta de reservas del paciente: solo las suyas (id tomado de la sesión). */
 @WebServlet("/paciente/mis-reservas")
 public class MisReservasServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;

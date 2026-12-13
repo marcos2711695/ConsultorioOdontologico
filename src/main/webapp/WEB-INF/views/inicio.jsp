@@ -3,7 +3,7 @@
 <%@ include file="/WEB-INF/views/comun/cabecera.jspf" %>
 <c:set var="img" value="${applicationScope.imagenes}" />
 
-<%-- ====================== PORTADA ====================== --%>
+<%-- portada --%>
 <header class="portada" id="inicio">
     <c:if test="${not empty img['banner']}">
         <img src="${ctx}/${img['banner']}" alt="Dental Nova – Centro Odontológico" class="portada-imagen">
@@ -27,7 +27,7 @@
     </div>
 </c:if>
 
-<%-- ====================== NOSOTROS ====================== --%>
+<%-- nosotros --%>
 <section class="container seccion" id="nosotros">
     <div class="row align-items-center g-4">
         <div class="col-md-5">
@@ -51,7 +51,6 @@
         </div>
     </div>
 
-    <%-- Galería pequeña con las fotos complementarias, solo si existen --%>
     <c:if test="${not empty img['presentacion'] or not empty img['consultoria']}">
         <div class="row g-3 mt-4">
             <c:if test="${not empty img['presentacion']}">
@@ -68,7 +67,7 @@
     </c:if>
 </section>
 
-<%-- ====================== SERVICIOS ====================== --%>
+<%-- servicios --%>
 <section class="seccion fondo-claro" id="servicios">
     <div class="container">
         <h2 class="titulo-seccion text-center">Servicios odontológicos</h2>
@@ -106,7 +105,7 @@
     </div>
 </section>
 
-<%-- ====================== UBICACIÓN Y HORARIO ====================== --%>
+<%-- ubicacion --%>
 <section class="container seccion" id="ubicacion">
     <h2 class="titulo-seccion text-center">Ubicación y horario</h2>
     <div class="row g-4 mt-1 justify-content-center">

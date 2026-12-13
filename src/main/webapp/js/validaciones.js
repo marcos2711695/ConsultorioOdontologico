@@ -1,5 +1,3 @@
-/* Validaciones del lado del cliente con jQuery + estilos de Bootstrap.
-   El servidor vuelve a validar todo; esto solo ayuda al usuario. */
 $(function () {
 
     var celularValido = function (valor) {
@@ -13,13 +11,11 @@ $(function () {
         return valor.length >= 8 && /[A-Za-z]/.test(valor) && /\d/.test(valor);
     };
 
-    // Marca el campo como válido o inválido y devuelve el resultado
     function marcar($campo, ok) {
         $campo.toggleClass('is-invalid', !ok);
         return ok;
     }
 
-    // ---------- Registro ----------
     $('#formRegistro').on('submit', function (e) {
         var ok = true;
         ok = marcar($('#nombre'), nombreValido($('#nombre').val())) && ok;
@@ -30,28 +26,24 @@ $(function () {
         if (!ok) { e.preventDefault(); }
     });
 
-    // ---------- Login paciente ----------
     $('#formLogin').on('submit', function (e) {
         var ok = marcar($('#telefono'), celularValido($('#telefono').val()));
         ok = marcar($('#password'), $('#password').val() !== '') && ok;
         if (!ok) { e.preventDefault(); }
     });
 
-    // ---------- Login doctor ----------
     $('#formLoginDoctor').on('submit', function (e) {
         var ok = marcar($('#usuario'), $.trim($('#usuario').val()) !== '');
         ok = marcar($('#password'), $('#password').val() !== '') && ok;
         if (!ok) { e.preventDefault(); }
     });
 
-    // ---------- Paciente (admin) ----------
     $('#formPaciente').on('submit', function (e) {
         var ok = marcar($('#nombre'), nombreValido($('#nombre').val()));
         ok = marcar($('#telefono'), celularValido($('#telefono').val())) && ok;
         if (!ok) { e.preventDefault(); }
     });
 
-    // ---------- Servicio (admin) ----------
     $('#formServicio').on('submit', function (e) {
         var nombre = $.trim($('#nombre').val());
         var descripcion = $.trim($('#descripcion').val());
@@ -62,13 +54,12 @@ $(function () {
         if (!ok) { e.preventDefault(); }
     });
 
-    // ---------- Reporte por periodo ----------
     $('#formReportePeriodo').on('submit', function (e) {
         var ok = $('#desde').val() !== '' && $('#hasta').val() !== '' && $('#hasta').val() >= $('#desde').val();
         if (!marcar($('#hasta'), ok)) { e.preventDefault(); }
     });
 
-    // ---------- Reserva: carga de horas por AJAX ----------
+    // horas por ajax
     var $formReserva = $('#formReserva, #formReservaAdmin');
     if ($formReserva.length) {
         var esAdmin = $formReserva.attr('id') === 'formReservaAdmin';
@@ -92,7 +83,6 @@ $(function () {
                         var esPrevia = h.hora === horaPrevia;
                         var texto = h.hora + (h.libre ? '' : (esPrevia && esAdmin ? ' (actual)' : ' (ocupado)'));
                         var $op = $('<option>').val(h.hora).text(texto);
-                        // El paciente no puede elegir horas ocupadas; el doctor sí ve su hora actual
                         if (!h.libre && !(esAdmin && esPrevia)) { $op.prop('disabled', true); }
                         if (esPrevia) { $op.prop('selected', true); }
                         $hora.append($op);
@@ -108,7 +98,7 @@ $(function () {
             $hora.data('hora-previa', esAdmin ? $hora.data('hora-previa') : '');
             cargarHoras();
         });
-        cargarHoras(); // si la fecha ya viene llena (error de validación o edición)
+        cargarHoras();
 
         $formReserva.on('submit', function (e) {
             var ok = true;
@@ -123,12 +113,11 @@ $(function () {
         });
     }
 
-    // ---------- Confirmación antes de acciones delicadas ----------
+    // confirmacion
     $('form[data-confirmar]').on('submit', function (e) {
         if (!window.confirm($(this).data('confirmar'))) { e.preventDefault(); }
     });
 
-    // Quita el mensaje de error al corregir el campo
     $('input, select, textarea').on('input change', function () {
         $(this).removeClass('is-invalid');
     });

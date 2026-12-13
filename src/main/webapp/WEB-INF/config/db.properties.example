@@ -1,5 +1,4 @@
-# Copie este archivo como db.properties (en esta misma carpeta) y complete sus datos.
-# db.properties NO debe subirse a ningún repositorio.
+# copiar como db.properties (no subir al repo)
 db.url=jdbc:mysql://localhost:3306/consultorio_odontologico?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima&characterEncoding=UTF-8
 db.usuario=dentalnova_app
 db.password=ESCRIBA_AQUI_LA_CONTRASENA

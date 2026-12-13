@@ -9,18 +9,11 @@ import java.util.Properties;
 import pe.dentalnova.dao.UsuarioDAO;
 import pe.dentalnova.modelo.Usuario;
 
-/**
- * Crea la cuenta ADMIN inicial (doctor.nova) solo si todavía no existe.
- * Las credenciales se leen del archivo local temporal
- * WEB-INF/config/admin-inicial.properties. Si la cuenta ya existe,
- * NO se modifica: reiniciar la aplicación no duplica la cuenta
- * ni restablece su contraseña (inicialización idempotente).
- */
+// crea doctor.nova solo si no existe
 public final class AdminBootstrap {
 
     private AdminBootstrap() { }
 
-    /** Devuelve un mensaje que se escribe en el log de Tomcat. */
     public static String inicializar(InputStream archivoCredenciales) throws SQLException, IOException {
         UsuarioDAO usuarioDAO = new UsuarioDAO();
 
@@ -51,7 +44,7 @@ public final class AdminBootstrap {
         Usuario admin = new Usuario();
         admin.setNombre(nombre);
         admin.setNombreUsuario(nombreUsuario);
-        admin.setPasswordHash(PasswordUtil.generarHash(password)); // solo se guarda el hash
+        admin.setPasswordHash(PasswordUtil.generarHash(password));
         admin.setRol(Usuario.ROL_ADMIN);
         admin.setEstado(Usuario.ACTIVO);
         usuarioDAO.insertar(admin);

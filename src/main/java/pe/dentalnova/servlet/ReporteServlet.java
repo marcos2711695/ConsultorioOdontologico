@@ -16,7 +16,6 @@ import pe.dentalnova.modelo.ReporteServicio;
 import pe.dentalnova.util.Validador;
 import pe.dentalnova.util.Web;
 
-/** Reportes del administrador: tipo=periodo | servicios. */
 @WebServlet("/admin/reportes")
 public class ReporteServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -41,7 +40,6 @@ public class ReporteServlet extends HttpServlet {
                 return;
             }
 
-            // Reporte por periodo: por defecto, el mes actual
             LocalDate desde = Validador.leerFecha(Web.param(req, "desde"));
             LocalDate hasta = Validador.leerFecha(Web.param(req, "hasta"));
             if (desde == null || hasta == null) {

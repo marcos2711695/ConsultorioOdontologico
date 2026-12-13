@@ -14,7 +14,6 @@ import pe.dentalnova.util.PasswordUtil;
 import pe.dentalnova.util.Validador;
 import pe.dentalnova.util.Web;
 
-/** Registro público de pacientes. Siempre se crea con rol PACIENTE. */
 @WebServlet("/registro")
 public class RegistroServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -59,7 +58,7 @@ public class RegistroServlet extends HttpServlet {
             paciente.setNombre(nombre);
             paciente.setTelefono(telefono);
             paciente.setPasswordHash(PasswordUtil.generarHash(password));
-            paciente.setRol(Usuario.ROL_PACIENTE); // el rol no se toma del formulario
+            paciente.setRol(Usuario.ROL_PACIENTE); // rol fijo
             paciente.setEstado(Usuario.ACTIVO);
             usuarioDAO.insertar(paciente);
 

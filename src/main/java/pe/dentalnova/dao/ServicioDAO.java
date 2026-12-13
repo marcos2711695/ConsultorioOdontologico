@@ -9,15 +9,12 @@ import java.util.List;
 import pe.dentalnova.modelo.Servicio;
 import pe.dentalnova.util.ConexionDB;
 
-/** Acceso a datos de la tabla servicios (patrón DAO). */
 public class ServicioDAO {
 
-    /** Consulta del catálogo: solo servicios activos (visitantes y pacientes). */
     public List<Servicio> listarActivos() throws SQLException {
         return listar("SELECT s.*, 0 AS total_reservas FROM servicios s WHERE s.activo = 1 ORDER BY s.nombre");
     }
 
-    /** Listado completo para el administrador, con la cantidad de reservas de cada servicio. */
     public List<Servicio> listarTodos() throws SQLException {
         return listar("SELECT s.*, COUNT(r.id) AS total_reservas FROM servicios s "
                     + "LEFT JOIN reservas r ON r.servicio_id = s.id GROUP BY s.id ORDER BY s.nombre");
@@ -85,7 +82,6 @@ public class ServicioDAO {
         }
     }
 
-    /** Elimina físicamente solo si el servicio no tiene reservas relacionadas. */
     public boolean eliminarSinReservas(int id) throws SQLException {
         String sql = "DELETE FROM servicios WHERE id = ? AND NOT EXISTS (SELECT 1 FROM reservas r WHERE r.servicio_id = ?)";
         try (Connection cn = ConexionDB.getConexion();
@@ -95,8 +91,6 @@ public class ServicioDAO {
             return ps.executeUpdate() == 1;
         }
     }
-
-    // ----------------------------------------------------------------- privados
 
     private List<Servicio> listar(String sql) throws SQLException {
         List<Servicio> lista = new ArrayList<>();

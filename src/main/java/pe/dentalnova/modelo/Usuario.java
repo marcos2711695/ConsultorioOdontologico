@@ -3,7 +3,6 @@ package pe.dentalnova.modelo;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/** Usuario del sistema: PACIENTE (usa su celular) o ADMIN (usa nombre de usuario). */
 public class Usuario implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -21,7 +20,7 @@ public class Usuario implements Serializable {
     private String rol;
     private String estado;
     private LocalDateTime fechaRegistro;
-    private int totalReservas; // solo para mostrar en el listado del administrador
+    private int totalReservas;
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -45,7 +44,6 @@ public class Usuario implements Serializable {
     public boolean isAdmin() { return ROL_ADMIN.equals(rol); }
     public boolean isActivo() { return ACTIVO.equals(estado); }
 
-    /** Fecha de registro con formato dd/MM/yyyy HH:mm para las JSP. */
     public String getFechaRegistroTexto() {
         return fechaRegistro == null ? "" : fechaRegistro.format(Formatos.FECHA_HORA);
     }

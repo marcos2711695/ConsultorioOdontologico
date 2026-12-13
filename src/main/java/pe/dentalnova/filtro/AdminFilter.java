@@ -10,10 +10,6 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import pe.dentalnova.modelo.Usuario;
 
-/**
- * Protege todas las URL /admin/*: exige sesión con rol ADMIN.
- * Un paciente que escriba directamente una URL de administrador recibe 403.
- */
 @WebFilter("/admin/*")
 public class AdminFilter extends HttpFilter {
     private static final long serialVersionUID = 1L;

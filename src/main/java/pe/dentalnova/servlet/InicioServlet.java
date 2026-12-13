@@ -13,7 +13,6 @@ import pe.dentalnova.dao.ServicioDAO;
 import pe.dentalnova.util.ConexionDB;
 import pe.dentalnova.util.Web;
 
-/** Página pública principal con el catálogo de servicios activos. */
 @WebServlet("/inicio")
 public class InicioServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;

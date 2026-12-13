@@ -13,11 +13,6 @@ import pe.dentalnova.modelo.Servicio;
 import pe.dentalnova.util.Validador;
 import pe.dentalnova.util.Web;
 
-/**
- * Mantenimiento de servicios.
- * GET  accion = listar | nuevo | editar
- * POST accion = guardar | activar | desactivar | eliminar
- */
 @WebServlet("/admin/servicios")
 public class AdminServicioServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;

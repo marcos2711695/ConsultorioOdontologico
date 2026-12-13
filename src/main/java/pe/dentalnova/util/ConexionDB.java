@@ -7,11 +7,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/**
- * Clase reutilizable para obtener conexiones JDBC a MySQL.
- * Las credenciales se leen del archivo local WEB-INF/config/db.properties
- * (no se escriben en el código ni se suben a un repositorio).
- */
 public final class ConexionDB {
 
     private static String url;
@@ -20,7 +15,6 @@ public final class ConexionDB {
 
     private ConexionDB() { }
 
-    /** Se llama una sola vez al iniciar la aplicación (AppInicioListener). */
     public static void configurar(InputStream archivoPropiedades) throws IOException, ClassNotFoundException {
         if (archivoPropiedades == null) {
             throw new IOException("No se encontró WEB-INF/config/db.properties. "
@@ -33,7 +27,7 @@ public final class ConexionDB {
         url = props.getProperty("db.url");
         usuario = props.getProperty("db.usuario");
         password = props.getProperty("db.password", "");
-        Class.forName("com.mysql.cj.jdbc.Driver"); // carga del driver Connector/J
+        Class.forName("com.mysql.cj.jdbc.Driver");
     }
 
     public static boolean estaConfigurada() {

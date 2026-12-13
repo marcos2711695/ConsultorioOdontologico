@@ -1,22 +1,10 @@
--- =====================================================================
--- Dental Nova - Centro Odontológico
--- Script de creación de la base de datos (MySQL 8.0, InnoDB, utf8mb4)
--- No contiene DROP ni instrucciones destructivas: se puede ejecutar
--- más de una vez sin perder datos (usa IF NOT EXISTS / INSERT IGNORE).
--- La cuenta ADMIN NO se crea aquí: la crea la clase AdminBootstrap
--- al iniciar la aplicación (con la contraseña cifrada con PBKDF2).
--- =====================================================================
-
 CREATE DATABASE IF NOT EXISTS consultorio_odontologico
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_spanish_ci;
 
 USE consultorio_odontologico;
 
--- ---------------------------------------------------------------------
--- Tabla usuarios: pacientes (se identifican con su celular) y
--- administrador (se identifica con nombre_usuario).
--- ---------------------------------------------------------------------
+-- usuarios
 CREATE TABLE IF NOT EXISTS usuarios (
   id              INT AUTO_INCREMENT PRIMARY KEY,
   nombre          VARCHAR(100) NOT NULL,
@@ -30,10 +18,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   CONSTRAINT uq_usuarios_nombre_usuario UNIQUE (nombre_usuario)
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Tabla servicios: catálogo de servicios odontológicos.
--- La columna imagen guarda el nombre base de la foto (sin extensión).
--- ---------------------------------------------------------------------
+-- servicios
 CREATE TABLE IF NOT EXISTS servicios (
   id           INT AUTO_INCREMENT PRIMARY KEY,
   nombre       VARCHAR(80)   NOT NULL,
@@ -45,9 +30,7 @@ CREATE TABLE IF NOT EXISTS servicios (
   CONSTRAINT uq_servicios_nombre UNIQUE (nombre)
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Tabla reservas: relaciona paciente y servicio con una fecha y hora.
--- ---------------------------------------------------------------------
+-- reservas
 CREATE TABLE IF NOT EXISTS reservas (
   id              INT AUTO_INCREMENT PRIMARY KEY,
   usuario_id      INT  NOT NULL,
@@ -63,11 +46,7 @@ CREATE TABLE IF NOT EXISTS reservas (
   INDEX idx_reservas_estado (estado)
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Datos iniciales: los seis servicios de DATOS_CONSULTORIO_DENTAL_NOVA.md
--- (precios ficticios, solo para la demostración académica).
--- INSERT IGNORE evita duplicados si el script se ejecuta otra vez.
--- ---------------------------------------------------------------------
+-- servicios iniciales (precios ficticios)
 INSERT IGNORE INTO servicios (nombre, descripcion, precio, precio_desde, imagen, activo) VALUES
 ('Blanqueamiento dental',   'Procedimiento estético orientado a aclarar el tono de los dientes, previa evaluación profesional.', 350.00, 0, 'blanqueamiento', 1),
 ('Curación dental',         'Tratamiento para reparar una pieza afectada por caries u otro daño, según evaluación del odontólogo.', 90.00, 0, 'curacion', 1),

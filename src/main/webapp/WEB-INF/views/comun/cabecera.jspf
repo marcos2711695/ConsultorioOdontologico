@@ -70,7 +70,6 @@
     </div>
 </nav>
 
-<%-- Mensajes de éxito o error (se muestran una sola vez) --%>
 <c:if test="${not empty sessionScope.mensaje or not empty sessionScope.error or not empty requestScope.error}">
     <div class="container mt-3">
         <c:if test="${not empty sessionScope.mensaje}">

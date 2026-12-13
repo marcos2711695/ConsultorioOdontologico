@@ -15,7 +15,6 @@ import pe.dentalnova.modelo.Reserva;
 import pe.dentalnova.util.ConexionDB;
 import pe.dentalnova.util.NegocioException;
 
-/** Acceso a datos de la tabla reservas (patrón DAO). */
 public class ReservaDAO {
 
     private static final String SELECT_BASE =
@@ -24,23 +23,14 @@ public class ReservaDAO {
           + "JOIN usuarios u ON u.id = r.usuario_id "
           + "JOIN servicios s ON s.id = r.servicio_id ";
 
-    // =====================================================================
-    // CASO DE USO TRANSACCIONAL: registrar una reserva de cita
-    // =====================================================================
-    /**
-     * Registra la reserva dentro de una transacción JDBC:
-     * 1) verifica que el servicio exista y esté activo,
-     * 2) verifica que la fecha/hora no esté ocupada por otra reserva activa,
-     * 3) inserta la reserva con estado PENDIENTE y hace commit().
-     * Si algo falla se ejecuta rollback() y no se guarda nada.
-     */
+    // caso transaccional: registrar reserva
     public int registrarReserva(Reserva reserva) throws SQLException, NegocioException {
         Connection cn = null;
         try {
             cn = ConexionDB.getConexion();
-            cn.setAutoCommit(false); // inicio de la transacción
+            cn.setAutoCommit(false); // inicio transaccion
 
-            // 1) El servicio debe estar activo (FOR UPDATE bloquea la fila hasta el commit)
+            // servicio activo (for update bloquea la fila)
             try (PreparedStatement ps = cn.prepareStatement(
                     "SELECT activo FROM servicios WHERE id = ? FOR UPDATE")) {
                 ps.setInt(1, reserva.getServicioId());
@@ -51,13 +41,13 @@ public class ReservaDAO {
                 }
             }
 
-            // 2) El horario no debe estar ocupado por una reserva PENDIENTE o CONFIRMADA
+            // horario libre
             if (horarioOcupado(cn, reserva.getFecha(), reserva.getHora(), 0)) {
                 throw new NegocioException("El horario " + reserva.getHoraTexto() + " del "
                         + reserva.getFechaTexto() + " ya está reservado. Por favor elija otro.");
             }
 
-            // 3) Insertar la reserva
+            // inserta
             int idGenerado;
             try (PreparedStatement ps = cn.prepareStatement(
                     "INSERT INTO reservas (usuario_id, servicio_id, fecha, hora, estado, observacion) "
@@ -73,25 +63,24 @@ public class ReservaDAO {
                 }
             }
 
-            cn.commit(); // todo correcto: se confirman los cambios
+            cn.commit();
             return idGenerado;
 
         } catch (SQLException | NegocioException | RuntimeException e) {
-            deshacer(cn); // cualquier error: rollback
+            deshacer(cn); // rollback
             throw e;
         } finally {
             cerrar(cn);
         }
     }
 
-    /** Modificación de una reserva por el administrador (también en transacción). */
     public void actualizarReserva(int id, int servicioId, LocalDate fecha, LocalTime hora, String estado)
             throws SQLException, NegocioException {
         Connection cn = null;
         try {
             cn = ConexionDB.getConexion();
             cn.setAutoCommit(false);
-            // Si la reserva seguirá activa, el nuevo horario no debe chocar con otra reserva activa
+            // valida cruce de horario
             if (!Reserva.CANCELADA.equals(estado) && horarioOcupado(cn, fecha, hora, id)) {
                 throw new NegocioException("Ese horario ya está ocupado por otra reserva activa.");
             }
@@ -115,7 +104,6 @@ public class ReservaDAO {
         }
     }
 
-    /** Cambio rápido de estado (confirmar / cancelar). Cancelar = eliminación lógica. */
     public void cambiarEstado(int id, String nuevoEstado) throws SQLException, NegocioException {
         Reserva r = buscarPorId(id);
         if (r == null) {
@@ -124,9 +112,6 @@ public class ReservaDAO {
         actualizarReserva(id, r.getServicioId(), r.getFecha(), r.getHora(), nuevoEstado);
     }
 
-    // ===================================================================== consultas
-
-    /** Consulta del paciente: SOLO sus propias reservas (el id sale de la sesión). */
     public List<Reserva> listarPorUsuario(int usuarioId) throws SQLException {
         String sql = SELECT_BASE + "WHERE r.usuario_id = ? ORDER BY r.fecha DESC, r.hora DESC";
         List<Reserva> lista = new ArrayList<>();
@@ -138,7 +123,6 @@ public class ReservaDAO {
         return lista;
     }
 
-    /** Consulta del administrador: todas las reservas, con filtro opcional por fecha y estado. */
     public List<Reserva> listarTodas(LocalDate fecha, String estado) throws SQLException {
         String sql = SELECT_BASE
                    + "WHERE (? IS NULL OR r.fecha = ?) AND (? = '' OR r.estado = ?) "
@@ -157,7 +141,6 @@ public class ReservaDAO {
         return lista;
     }
 
-    /** Reporte A: reservas entre dos fechas (incluidas). */
     public List<Reserva> listarPorPeriodo(LocalDate desde, LocalDate hasta) throws SQLException {
         String sql = SELECT_BASE + "WHERE r.fecha BETWEEN ? AND ? ORDER BY r.fecha, r.hora";
         List<Reserva> lista = new ArrayList<>();
@@ -180,7 +163,6 @@ public class ReservaDAO {
         return lista.isEmpty() ? null : lista.get(0);
     }
 
-    /** Horas ocupadas (reservas activas) de un día; usado por la consulta AJAX de disponibilidad. */
     public List<LocalTime> horasOcupadas(LocalDate fecha) throws SQLException {
         String sql = "SELECT hora FROM reservas WHERE fecha = ? AND estado IN ('PENDIENTE','CONFIRMADA')";
         List<LocalTime> horas = new ArrayList<>();
@@ -196,9 +178,6 @@ public class ReservaDAO {
         return horas;
     }
 
-    // ===================================================================== privados
-
-    /** true si ya existe otra reserva activa en esa fecha y hora (excluye idExcluido). */
     private boolean horarioOcupado(Connection cn, LocalDate fecha, LocalTime hora, int idExcluido) throws SQLException {
         String sql = "SELECT COUNT(*) FROM reservas WHERE fecha = ? AND hora = ? "
                    + "AND estado IN ('PENDIENTE','CONFIRMADA') AND id <> ? FOR UPDATE";
@@ -238,7 +217,7 @@ public class ReservaDAO {
             try {
                 cn.rollback();
             } catch (SQLException ignorada) {
-                // la conexión pudo cerrarse; no hay nada más que deshacer
+                // se ignora
             }
         }
     }
@@ -249,7 +228,7 @@ public class ReservaDAO {
                 cn.setAutoCommit(true);
                 cn.close();
             } catch (SQLException ignorada) {
-                // liberar recursos sin ocultar el error original
+                // se ignora
             }
         }
     }

@@ -7,11 +7,9 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Validaciones del lado del servidor (se repiten las del cliente con jQuery). */
 public final class Validador {
 
-    // Horario de atención: L-V 9:00-19:00, sábado 9:00-15:00, domingo cerrado.
-    // Las citas se ofrecen cada 30 minutos; la última empieza 30 min antes del cierre.
+    // l-v 9 a 19, sab 9 a 15, dom cerrado
     public static final int MINUTOS_POR_CITA = 30;
 
     private Validador() { }
@@ -20,24 +18,20 @@ public final class Validador {
         return texto == null || texto.trim().isEmpty();
     }
 
-    /** Celular peruano: 9 dígitos que empiezan con 9. */
     public static boolean celularValido(String telefono) {
         return telefono != null && telefono.matches("9\\d{8}");
     }
 
-    /** Nombre: entre 3 y 100 caracteres, solo letras, espacios, puntos y apóstrofos. */
     public static boolean nombreValido(String nombre) {
         return nombre != null && nombre.trim().length() >= 3 && nombre.trim().length() <= 100
                 && nombre.trim().matches("[\\p{L} .'-]+");
     }
 
-    /** Contraseña: mínimo 8 caracteres, con al menos una letra y un número. */
     public static boolean passwordValida(String password) {
         return password != null && password.length() >= 8 && password.length() <= 64
                 && password.matches(".*[A-Za-z].*") && password.matches(".*\\d.*");
     }
 
-    /** Limpia espacios del celular escrito como "987 321 654". */
     public static String limpiarCelular(String telefono) {
         return telefono == null ? null : telefono.replaceAll("[\\s-]", "");
     }
@@ -75,7 +69,6 @@ public final class Validador {
         }
     }
 
-    /** Horas de inicio de cita disponibles en un día (vacía si es domingo). */
     public static List<LocalTime> horasDeAtencion(LocalDate fecha) {
         List<LocalTime> horas = new ArrayList<>();
         if (fecha == null || fecha.getDayOfWeek() == DayOfWeek.SUNDAY) {
@@ -88,10 +81,6 @@ public final class Validador {
         return horas;
     }
 
-    /**
-     * Revisa que la fecha y hora de una cita sean válidas.
-     * Devuelve un mensaje de error o null si todo es correcto.
-     */
     public static String validarFechaHoraCita(LocalDate fecha, LocalTime hora) {
         if (fecha == null || hora == null) {
             return "Seleccione una fecha y una hora válidas.";

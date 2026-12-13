@@ -15,11 +15,6 @@ import pe.dentalnova.dao.ReservaDAO;
 import pe.dentalnova.modelo.Formatos;
 import pe.dentalnova.util.Validador;
 
-/**
- * Consulta AJAX: devuelve en JSON las horas de un día y si están libres.
- * Ejemplo: /paciente/disponibilidad?fecha=2026-12-15
- * Es solo una ayuda visual; la validación definitiva la hace la transacción.
- */
 @WebServlet(urlPatterns = {"/paciente/disponibilidad", "/admin/disponibilidad"})
 public class DisponibilidadServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;

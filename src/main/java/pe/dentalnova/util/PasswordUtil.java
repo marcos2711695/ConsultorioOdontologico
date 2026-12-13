@@ -8,10 +8,6 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/**
- * Cifrado de contraseñas con PBKDF2 (incluido en el JDK, sin bibliotecas extra).
- * Formato guardado en la BD:  pbkdf2$iteraciones$salBase64$hashBase64
- */
 public final class PasswordUtil {
 
     private static final String ALGORITMO = "PBKDF2WithHmacSHA256";
@@ -22,7 +18,6 @@ public final class PasswordUtil {
 
     private PasswordUtil() { }
 
-    /** Genera el hash de una contraseña con una sal aleatoria nueva. */
     public static String generarHash(String password) {
         byte[] sal = new byte[BYTES_SAL];
         RANDOM.nextBytes(sal);
@@ -31,7 +26,6 @@ public final class PasswordUtil {
         return "pbkdf2$" + ITERACIONES + "$" + b64.encodeToString(sal) + "$" + b64.encodeToString(hash);
     }
 
-    /** Compara la contraseña escrita con el hash almacenado. */
     public static boolean verificar(String password, String hashGuardado) {
         if (password == null || hashGuardado == null) {
             return false;
@@ -44,7 +38,7 @@ public final class PasswordUtil {
         byte[] sal = Base64.getDecoder().decode(partes[2]);
         byte[] esperado = Base64.getDecoder().decode(partes[3]);
         byte[] calculado = pbkdf2(password.toCharArray(), sal, iteraciones);
-        return MessageDigest.isEqual(esperado, calculado); // comparación en tiempo constante
+        return MessageDigest.isEqual(esperado, calculado);
     }
 
     private static byte[] pbkdf2(char[] password, byte[] sal, int iteraciones) {

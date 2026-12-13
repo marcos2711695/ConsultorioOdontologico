@@ -5,17 +5,16 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
-/** Servicio odontológico del catálogo. */
 public class Servicio {
 
     private int id;
     private String nombre;
     private String descripcion;
     private BigDecimal precio;
-    private boolean precioDesde; // true = se muestra "Desde S/ ..."
-    private String imagen;       // nombre base de la foto, sin extensión
+    private boolean precioDesde;
+    private String imagen;
     private boolean activo;
-    private int totalReservas;   // usado en el listado del administrador
+    private int totalReservas;
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -34,7 +33,6 @@ public class Servicio {
     public int getTotalReservas() { return totalReservas; }
     public void setTotalReservas(int totalReservas) { this.totalReservas = totalReservas; }
 
-    /** Precio con formato peruano: "S/ 1,500.00" o "Desde S/ 1,500.00". */
     public String getPrecioTexto() {
         if (precio == null) {
             return "";

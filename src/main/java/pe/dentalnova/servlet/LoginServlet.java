@@ -14,7 +14,6 @@ import pe.dentalnova.util.PasswordUtil;
 import pe.dentalnova.util.Validador;
 import pe.dentalnova.util.Web;
 
-/** Inicio de sesión del paciente con celular y contraseña. */
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -50,7 +49,6 @@ public class LoginServlet extends HttpServlet {
         }
     }
 
-    /** Crea una sesión nueva (descarta la anterior) y guarda al usuario sin su hash. */
     static void iniciarSesion(HttpServletRequest req, Usuario usuario) {
         HttpSession anterior = req.getSession(false);
         if (anterior != null) {

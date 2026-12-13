@@ -10,7 +10,6 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import pe.dentalnova.modelo.Usuario;
 
-/** Protege todas las URL /paciente/*: exige sesión iniciada con rol PACIENTE. */
 @WebFilter("/paciente/*")
 public class PacienteFilter extends HttpFilter {
     private static final long serialVersionUID = 1L;
@@ -30,7 +29,7 @@ public class PacienteFilter extends HttpFilter {
             res.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
-        res.setHeader("Cache-Control", "no-store"); // evita ver la página con "Atrás" tras cerrar sesión
+        res.setHeader("Cache-Control", "no-store"); // evita volver con atras
         chain.doFilter(req, res);
     }
 }

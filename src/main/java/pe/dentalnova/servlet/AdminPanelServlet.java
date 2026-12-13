@@ -12,7 +12,6 @@ import pe.dentalnova.dao.ReservaDAO;
 import pe.dentalnova.modelo.Reserva;
 import pe.dentalnova.util.Web;
 
-/** Panel del doctor: reservas de hoy y pendientes por confirmar. */
 @WebServlet("/admin/panel")
 public class AdminPanelServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;

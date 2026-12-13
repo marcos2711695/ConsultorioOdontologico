@@ -13,10 +13,8 @@ import java.util.Map;
 import pe.dentalnova.modelo.ReporteServicio;
 import pe.dentalnova.util.ConexionDB;
 
-/** Consultas de agregación para los dos reportes del administrador. */
 public class ReporteDAO {
 
-    /** Reporte A (totales): cantidad de reservas por estado dentro del periodo. */
     public Map<String, Integer> totalesPorEstado(LocalDate desde, LocalDate hasta) throws SQLException {
         Map<String, Integer> totales = new LinkedHashMap<>();
         totales.put("PENDIENTE", 0);
@@ -36,10 +34,6 @@ public class ReporteDAO {
         return totales;
     }
 
-    /**
-     * Reporte B: servicios más solicitados. Cuenta solo reservas PENDIENTE o CONFIRMADA
-     * y muestra aparte las canceladas. Ordenado de mayor a menor.
-     */
     public List<ReporteServicio> serviciosMasSolicitados() throws SQLException {
         String sql = "SELECT s.nombre, "
                    + "SUM(CASE WHEN r.estado IN ('PENDIENTE','CONFIRMADA') THEN 1 ELSE 0 END) AS solicitudes, "

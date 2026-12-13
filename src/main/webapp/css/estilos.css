@@ -1,4 +1,3 @@
-/* Dental Nova - estilos propios (se cargan después de Bootstrap) */
 :root {
     --color-principal: #0a7ea4;
     --color-oscuro: #17306b;
@@ -24,7 +23,7 @@ a { color: var(--color-principal); }
 .btn-reservar { background: var(--color-acento); color: #0f1f3d; border: none; font-weight: 600; }
 .btn-reservar:hover { background: #1c9dbd; color: #0f1f3d; }
 
-/* Portada: el banner ya incluye el logo, por eso se muestra completo */
+/* portada */
 .portada { background: var(--color-oscuro); }
 .portada-imagen { display: block; width: 100%; height: auto; }
 .portada-texto {
@@ -34,7 +33,6 @@ a { color: var(--color-principal); }
 .eslogan { font-style: italic; }
 .eslogan-secundario { color: var(--color-principal); font-style: italic; font-weight: 500; }
 
-/* Secciones */
 .seccion { padding-top: 3rem; padding-bottom: 3rem; }
 .fondo-claro { background: var(--color-claro); }
 .titulo-seccion { color: var(--color-oscuro); font-weight: 700; }
@@ -56,7 +54,7 @@ a { color: var(--color-principal); }
 .tarjeta-panel:hover { background: var(--color-claro); }
 .tarjeta-total { background: var(--color-claro); }
 
-/* Colores de estado de reservas */
+/* estados de reserva */
 .estado-PENDIENTE { background: #ffc107; color: #23313d; }
 .estado-CONFIRMADA { background: #198754; color: #fff; }
 .estado-CANCELADA { background: #6c757d; color: #fff; }
@@ -65,7 +63,6 @@ a { color: var(--color-principal); }
 .pie a { color: #cde7ea; }
 .enlace-doctor { font-size: .85rem; }
 
-/* Estilo mínimo si Bootstrap no carga */
 .container { max-width: 1140px; margin: 0 auto; padding: 0 15px; }
 img { max-width: 100%; }
 

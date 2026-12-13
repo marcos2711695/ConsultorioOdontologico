@@ -6,7 +6,6 @@
 
     <display-name>Dental Nova - Centro Odontológico</display-name>
 
-    <!-- Codificación de los formularios -->
     <request-character-encoding>UTF-8</request-character-encoding>
     <response-character-encoding>UTF-8</response-character-encoding>
 
@@ -14,7 +13,6 @@
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
 
-    <!-- Sesión: se cierra tras 20 minutos de inactividad -->
     <session-config>
         <session-timeout>20</session-timeout>
         <cookie-config>
@@ -31,7 +29,6 @@
         </jsp-property-group>
     </jsp-config>
 
-    <!-- Páginas de error amigables -->
     <error-page>
         <error-code>403</error-code>
         <location>/WEB-INF/views/comun/403.jsp</location>

@@ -4,3 +4,4 @@ src/main/webapp/WEB-INF/config/admin-inicial.properties
 sql/02_crear_usuario_app_LOCAL.sql
 # Compilados
 build/
+.metadata/

@@ -12,7 +12,6 @@ import pe.dentalnova.modelo.Usuario;
 import pe.dentalnova.util.PasswordUtil;
 import pe.dentalnova.util.Web;
 
-/** Acceso separado del doctor (ADMIN) con nombre de usuario y contraseña. */
 @WebServlet("/acceso-doctor")
 public class LoginDoctorServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
